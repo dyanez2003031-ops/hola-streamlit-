@@ -30,3 +30,19 @@ st.caption("Mérida, Yucatán, México")
 st.header("4. Celebración")
 if st.button("¡Lanzar globos! 🎈"):
     st.balloons()
+
+# 5. Pregunta de opción múltiple
+st.header("5. Pon a prueba lo que sabes")
+respuesta = st.radio(
+    "¿Cuál es la capital del estado de Yucatán?",
+    ["Campeche", "Mérida", "Cancún", "Valladolid"],
+    index=None,
+)
+if st.button("Revisar respuesta"):
+    if respuesta is None:
+        st.warning("Primero elige una opción.")
+    elif respuesta == "Mérida":
+        st.success("¡Correcto! Mérida es la capital de Yucatán.")
+    else:
+        st.error(f"Incorrecto: {respuesta} no es la capital. La respuesta es Mérida.")
+
